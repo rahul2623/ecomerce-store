@@ -1,0 +1,26 @@
+@if (productAvilabe) {
+<div class="products-container">
+    @for (product of productListArray; track product.id) {
+    <div class="product-card">
+        <div class="image-container">
+            @if (product.images && product.images.length > 0) {
+            <img [src]="product.images[0]" [alt]="product.title" class="product-image">
+            } @else {
+            <div class="no-image">
+                <span>No Image</span>
+            </div>
+            }
+        </div>
+        <h3 class="product-title">{{ product.title }}</h3>
+        <p class="product-price">${{ product.price }}</p>
+        <div>
+            <button (click)="navigateToPDP(product)">Know More</button>
+            <button>Add To Cart</button>
+        </div>
+    </div>
+    }
+</div>
+}
+@else {
+<span class="loader"></span>
+}

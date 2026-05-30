@@ -1,0 +1,15 @@
+<div style="padding: 20px; background-color: lightblue;">
+    @if (ProductData) {
+    @if (ProductData.images && ProductData.images.length > 0) {
+    <img [src]="ProductData.images[0]" [alt]="ProductData.title"
+        style="width: 200px; height: 200px; object-fit: cover;">
+    }
+    <p>Product Title: {{ ProductData.title }}</p>
+    <p>Product Price: ${{ ProductData.price }}</p>
+    <p>Product Description: {{ ProductData.description }}</p>
+
+
+    } @else {
+    <p>Loading product...</p>
+    }
+</div>
