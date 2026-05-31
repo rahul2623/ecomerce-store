@@ -1,15 +1,38 @@
 import { Routes } from '@angular/router';
 import { PLPage } from '../Components/plpage/plpage';
 import { PDPage } from '../Components/pdpage/pdpage';
+import { UserInfo } from '../Components/user-info/user-info';
+import { Categories } from '../Components/categories/categories';
+import { Delas } from '../Components/delas/delas';
 
 export const routes: Routes = [
     {
-        path: "plp",
+        path: '',
         component: PLPage,
-        title: "Product Catalog"
-    }, {
-        path: "pdp/:id",
+        title: 'Home',
+    },
+    {
+        path: 'products',
+        component: PLPage,
+        title: 'Product Catalog',
+    },
+    {
+        path: 'products/:id',
         component: PDPage,
-        title: "Product Info"
-    }
+        title: 'Product Info',
+    },
+    {
+        path: 'categories',
+        component: Categories,
+        title: 'Categories',
+    },
+    {
+        path: 'user-info',
+        component: UserInfo,
+        title: 'User Information',
+    },
+    {
+        path: 'delas',
+        component: Delas,
+    },
 ];

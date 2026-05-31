@@ -1,0 +1,9 @@
+<div>
+    <ul>
+        @for (item of tabs; track item.label) {
+        <li>
+            <a [routerLink]="item.route" routerLinkActive="active">{{ item.label }}</a>
+        </li>
+        }
+    </ul>
+</div>

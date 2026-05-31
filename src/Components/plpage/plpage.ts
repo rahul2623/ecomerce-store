@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Products } from '../../Services/products';
+import { Products, StrProduct } from '../../Services/products';
 
 @Component({
   selector: 'app-plpage',
@@ -9,7 +9,7 @@ import { Products } from '../../Services/products';
   styleUrl: './plpage.scss',
 })
 export class PLPage implements OnInit {
-  productListArray: any[] = [];
+  productListArray: StrProduct[] = [];
   productAvilabe: boolean = false;
 
   constructor(
@@ -28,9 +28,9 @@ export class PLPage implements OnInit {
     });
   }
 
-  navigateToPDP(product: any) {
+  navigateToPDP(product: StrProduct) {
     console.log('Navigating to PDP with ID:', product.id); // Debug log
-    this.router.navigate(['/pdp', product.id]).then(success => {
+    this.router.navigate(['/products', product.id]).then((success) => {
       console.log('Navigation success:', success); // Debug log
     });
   }

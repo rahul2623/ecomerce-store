@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Products } from '../../Services/products';
+import { Products, StrProduct } from '../../Services/products';
 
 @Component({
   selector: 'app-pdpage',
@@ -10,7 +10,7 @@ import { Products } from '../../Services/products';
 })
 export class PDPage implements OnInit {
   productId: string | null = null;
-  ProductData: any | null = null;
+  ProductData: StrProduct | null = null;
   constructor(private route: ActivatedRoute, private productService: Products) {
     console.log('PDP Constructor called'); // Debug log
   }
@@ -26,10 +26,8 @@ export class PDPage implements OnInit {
     // Debug log
   }
   getSpificproduct(productId: string) {
-    this.productService.getProduct(productId).subscribe((speficProduct: any) => {
+    this.productService.getProduct(productId).subscribe((speficProduct) => {
       this.ProductData = speficProduct;
-    })
-
+    });
   }
-
 }
