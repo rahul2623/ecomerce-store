@@ -1,42 +1,156 @@
-div {
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: #0f172a;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    flex-direction: row;
-    padding: 14px 24px;
+    min-height: 64px;
+    padding: 12px 28px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 24px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    a {
+        color: #f8fafc;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        &.active {
+            color: #38bdf8;
+        }
+    }
+}
+
+.cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+a.cart-link {
+    padding-right: 10px;
+}
+
+.menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    background-color: transparent;
+    border: 1px solid rgba(248, 250, 252, 0.28);
+    border-radius: 6px;
+    cursor: pointer;
+
+    span {
+        width: 20px;
+        height: 2px;
+        background-color: #f8fafc;
+        border-radius: 999px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    &.open {
+        span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        span:nth-child(2) {
+            opacity: 0;
+        }
+
+        span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        position: sticky;
+        padding: 10px 16px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
 
     ul {
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        gap: 28px;
-        list-style-type: none;
-        margin: 0;
-        padding: 0;
-        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #0f172a;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 16px;
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 0 8px 16px rgba(15, 23, 42, 0.2);
+        transition: max-height 0.25s ease, opacity 0.2s ease, padding 0.2s ease;
 
-        li {
-            a {
-                color: #f8fafc;
-                text-decoration: none;
-                font-size: 15px;
-                font-weight: 600;
-                letter-spacing: 0;
-                padding: 8px 12px;
-                border-radius: 6px;
-                transition: background-color 0.2s ease, color 0.2s ease;
+        &.open {
+            max-height: 320px;
+            padding: 10px 16px 16px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
 
-                &:hover {
-                    background-color: #2563eb;
-                    color: #ffffff;
-                }
-
-                &.active {
-                    color: #38bdf8;
-                }
-            }
+    li {
+        a {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
         }
     }
 }

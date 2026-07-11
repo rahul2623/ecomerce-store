@@ -1,0 +1,85 @@
+<section class="cart-page">
+    <header class="cart-header">
+        <h1>Your Cart</h1>
+        @if (cart.itemCount() > 0) {
+        <button type="button" class="clear-btn" (click)="clear()">
+            Clear cart
+        </button>
+        }
+    </header>
+
+    @if (cart.itemCount() === 0) {
+    <div class="empty-state">
+        <p>Your cart is empty.</p>
+        <a routerLink="/products" class="browse-link">Continue shopping</a>
+    </div>
+    } @else {
+    <ul class="cart-list">
+        @for (item of cart.items(); track item.product.id) {
+        <li class="cart-item">
+            <img
+                [src]="item.product.images[0]"
+                [alt]="item.product.title"
+                class="thumb"
+            />
+
+            <div class="item-info">
+                <a [routerLink]="['/products', item.product.id]" class="title">
+                    {{ item.product.title }}
+                </a>
+                <span class="unit-price">
+                    {{ item.product.price | currency }}
+                </span>
+            </div>
+
+            <div class="qty-controls" role="group" aria-label="Quantity">
+                <button
+                    type="button"
+                    (click)="decrease(item.product.id, item.quantity)"
+                    aria-label="Decrease quantity"
+                >
+                    −
+                </button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <button
+                    type="button"
+                    (click)="increase(item.product.id, item.quantity)"
+                    aria-label="Increase quantity"
+                >
+                    +
+                </button>
+            </div>
+
+            <span class="line-total">
+                {{
+                    item.product.price * item.quantity | currency
+                }}
+            </span>
+
+            <button
+                type="button"
+                class="remove-btn"
+                (click)="remove(item.product.id)"
+                aria-label="Remove item"
+            >
+                ×
+            </button>
+        </li>
+        }
+    </ul>
+
+    <footer class="cart-summary">
+        <div class="summary-row">
+            <span>Items</span>
+            <span>{{ cart.itemCount() }}</span>
+        </div>
+        <div class="summary-row total">
+            <span>Subtotal</span>
+            <span>{{ cart.subtotal() | currency }}</span>
+        </div>
+        <button type="button" class="checkout-btn">
+            Checkout
+        </button>
+    </footer>
+    }
+</section>

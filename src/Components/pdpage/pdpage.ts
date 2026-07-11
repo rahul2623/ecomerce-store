@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Products, StrProduct } from '../../Services/products';
+import { Cart } from '../../Services/cart';
 
 @Component({
   selector: 'app-pdpage',
@@ -11,6 +12,9 @@ import { Products, StrProduct } from '../../Services/products';
 export class PDPage implements OnInit {
   productId: string | null = null;
   ProductData: StrProduct | null = null;
+
+  private cart = inject(Cart);
+
   constructor(private route: ActivatedRoute, private productService: Products) {
     console.log('PDP Constructor called'); // Debug log
   }
@@ -29,5 +33,11 @@ export class PDPage implements OnInit {
     this.productService.getProduct(productId).subscribe((speficProduct) => {
       this.ProductData = speficProduct;
     });
+  }
+
+  addToCart() {
+    if (this.ProductData) {
+      this.cart.addToCart(this.ProductData);
+    }
   }
 }

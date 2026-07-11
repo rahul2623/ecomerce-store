@@ -1,9 +1,38 @@
-<div>
-    <ul>
+<nav class="navbar">
+    <a class="brand" routerLink="/" (click)="closeMenu()">Ecom Store</a>
+
+    <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        [attr.aria-expanded]="isMenuOpen"
+        [class.open]="isMenuOpen"
+        (click)="toggleMenu()"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <ul [class.open]="isMenuOpen">
         @for (item of tabs; track item.label) {
         <li>
-            <a [routerLink]="item.route" routerLinkActive="active">{{ item.label }}</a>
+            <a
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+                (click)="closeMenu()"
+                class="nav-link"
+                [class.cart-link]="item.showBadge"
+            >
+                {{ item.label }}
+                @if (item.showBadge && cart.itemCount() > 0) {
+                <span class="cart-badge" aria-label="Cart items">
+                    {{ cart.itemCount() }}
+                </span>
+                }
+            </a>
         </li>
         }
     </ul>
-</div>
+</nav>

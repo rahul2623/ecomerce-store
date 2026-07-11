@@ -4,6 +4,7 @@ import { PDPage } from '../Components/pdpage/pdpage';
 import { UserInfo } from '../Components/user-info/user-info';
 import { Categories } from '../Components/categories/categories';
 import { Delas } from '../Components/delas/delas';
+import { CartPage } from '../Components/cart/cart';
 
 export const routes: Routes = [
     {
@@ -25,6 +26,11 @@ export const routes: Routes = [
         path: 'categories',
         component: Categories,
         title: 'Categories',
+    },
+    {
+        path: 'cart',
+        component: CartPage,
+        title: 'Your Cart',
     },
     {
         path: 'user-info',
